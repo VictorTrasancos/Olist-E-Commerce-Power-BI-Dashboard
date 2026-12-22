@@ -34,3 +34,12 @@ Four core CSV files were imported using **UTF-8 encoding** and **comma delimiter
   - `data_compra` (from `order_purchase_timestamp`)
   - `data_entrega_real` (from `order_delivered_customer_date`)
   - `data_entrega_prevista` (from `order_estimated_delivery_date`)
+
+
+## 2. Data Modeling (Star Schema & DAX Setup)
+
+To support time intelligence and clean DAX organization, the data model was structured in three steps:
+
+- **Date Dimension (`dCalendario`):** Created using DAX (`CALENDAR` + `ADDCOLUMNS`) covering the full year range of `fPedidos[data_compra]`. Marked as the official date table on `Date`, formatted as `dd/mm/yyyy`, and configured with proper column sorting (`Mes` and `MesNome` by `NumMes`; `DiaSemana` by `DiaSemanaNum`).
+- **Relationships:** Arranged in a Star Schema with dimensions (`dCalendario`, `dClientes`, `dProdutos`) above fact tables (`fPedidos`, `fItens`) using active single-direction relationships (`1:*`, with `dClientes` → `fPedidos` as `1:1` due to Olist's per-order `customer_id`). Only `data_compra` was kept linked to `dCalendario`.
+- **Measures Table (`_Medidas`):** Created an empty table via **Enter data** to centralize all DAX formulas at the top of the model.
