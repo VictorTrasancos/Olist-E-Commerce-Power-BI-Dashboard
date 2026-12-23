@@ -48,8 +48,6 @@ To support time intelligence and clean DAX organization, the data model was stru
 
 All DAX measures were centralized inside the `_Medidas` table. After creating the first measure, the placeholder `Coluna1` column was deleted from the model so `_Medidas` renders as a measures-only table pinned to the top of the Data pane. Each measure was formatted immediately via **Measure tools** (currency `R$`, percentage `%`, decimal places, and thousand separators).
 
-### Sales Measures (Page 1)
-
 | Measure | Format | Description |
 | :--- | :--- | :--- |
 | `Faturamento Produtos` | Currency (`R$`, 2 dec.) | Total product revenue (`SUM(fItens[price])`) |
@@ -57,8 +55,8 @@ All DAX measures were centralized inside the `_Medidas` table. After creating th
 | `Faturamento Total` | Currency (`R$`, 2 dec.) | Combined product and freight revenue |
 | `Qtd Pedidos` | Whole number | Distinct count of orders (`fPedidos[order_id]`) |
 | `Qtd Itens` | Whole number | Total rows in `fItens` |
-| `Ticket Médio` | Currency (`R$`, 2 dec.) | Average order value using `DIVIDE` and `fItens[order_id]` (excludes canceled orders without items) |
-| `Qtd Clientes Únicos` | Whole number | Distinct count of `dClientes[customer_unique_id]` (identifies unique individuals across orders) |
+| `Ticket Médio` | Currency (`R$`, 2 dec.) | Average order value using `DIVIDE` and `fItens[order_id]` |
+| `Qtd Clientes Únicos` | Whole number | Distinct count of `dClientes[customer_unique_id]`  |
 
 ```dax
 Faturamento Produtos = SUM ( fItens[price] )
