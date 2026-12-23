@@ -43,3 +43,35 @@ To support time intelligence and clean DAX organization, the data model was stru
 - **Date Dimension (`dCalendario`):** Created using DAX (`CALENDAR` + `ADDCOLUMNS`) covering the full year range of `fPedidos[data_compra]`. Marked as the official date table on `Date`, formatted as `dd/mm/yyyy`, and configured with proper column sorting (`Mes` and `MesNome` by `NumMes`; `DiaSemana` by `DiaSemanaNum`).
 - **Relationships:** Arranged in a Star Schema with dimensions (`dCalendario`, `dClientes`, `dProdutos`) above fact tables (`fPedidos`, `fItens`) using active single-direction relationships (`1:*`, with `dClientes` → `fPedidos` as `1:1` due to Olist's per-order `customer_id`). Only `data_compra` was kept linked to `dCalendario`.
 - **Measures Table (`_Medidas`):** Created an empty table via **Enter data** to centralize all DAX formulas at the top of the model.
+
+## 3. Essential DAX Measures (`_Medidas`)
+
+All DAX measures were centralized inside the `_Medidas` table. After creating the first measure, the placeholder `Coluna1` column was deleted from the model so `_Medidas` renders as a measures-only table pinned to the top of the Data pane. Each measure was formatted immediately via **Measure tools** (currency `R$`, percentage `%`, decimal places, and thousand separators).
+
+### Sales Measures (Page 1)
+
+| Measure | Format | Description |
+| :--- | :--- | :--- |
+| `Faturamento Produtos` | Currency (`R$`, 2 dec.) | Total product revenue (`SUM(fItens[price])`) |
+| `Total Frete` | Currency (`R$`, 2 dec.) | Total freight revenue (`SUM(fItens[freight_value])`) |
+| `Faturamento Total` | Currency (`R$`, 2 dec.) | Combined product and freight revenue |
+| `Qtd Pedidos` | Whole number | Distinct count of orders (`fPedidos[order_id]`) |
+| `Qtd Itens` | Whole number | Total rows in `fItens` |
+| `Ticket Médio` | Currency (`R$`, 2 dec.) | Average order value using `DIVIDE` and `fItens[order_id]` (excludes canceled orders without items) |
+| `Qtd Clientes Únicos` | Whole number | Distinct count of `dClientes[customer_unique_id]` (identifies unique individuals across orders) |
+
+```dax
+Faturamento Produtos = SUM ( fItens[price] )
+
+Total Frete = SUM ( fItens[freight_value] )
+
+Faturamento Total = [Faturamento Produtos] + [Total Frete]
+
+Qtd Pedidos = DISTINCTCOUNT ( fPedidos[order_id] )
+
+Qtd Itens = COUNTROWS ( fItens )
+
+Ticket Médio =
+DIVIDE ( [Faturamento Total], DISTINCTCOUNT ( fItens[order_id] ) )
+
+Qtd Clientes Únicos = DISTINCTCOUNT ( dClientes[customer_unique_id] )
