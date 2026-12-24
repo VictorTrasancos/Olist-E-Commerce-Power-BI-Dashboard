@@ -73,3 +73,20 @@ Ticket Médio =
 DIVIDE ( [Faturamento Total], DISTINCTCOUNT ( fItens[order_id] ) )
 
 Qtd Clientes Únicos = DISTINCTCOUNT ( dClientes[customer_unique_id] )
+
+
+## 4 . Dashboard Design & Layout
+
+The report was structured into two pages connected by a native **Page Navigator** (`Insert` → `Buttons` → `Navigator` → `Page navigator`), using a clean minimalist layout to highlight key metrics.
+
+### Visual Identity
+- **Canvas Background:** Light gray (`#F4F6F9`, `0%` transparency) so white visual containers stand out naturally.
+- **Primary Color (Sales / OK):** Navy blue (`#1E3A5F`).
+- **Accent Color (Delays / Alerts):** Orange (`#E67E22`).
+- **Portfolio Polish:** Slightly rounded visual borders, consistent spacing/alignment, clear human-readable titles (e.g., *Total Revenue by Month*), and hidden numeric axes wherever data labels are enabled.
+
+---
+
+### Page 1 — Overview (`Visão Geral`)
+
+<img width="608" height="340" alt="image" src="https://github.com/user-attachments/assets/6ea460c9-879d-4b38-a9da-e9429e6f35df" />
