@@ -87,12 +87,3 @@ The report was structured into two pages connected by a native **Page Navigator*
 
 ---
 
-### Page 1 — Overview (`Visão Geral`)
-
-<img width="608" height="340" alt="image" src="https://github.com/user-attachments/assets/6ea460c9-879d-4b38-a9da-e9429e6f35df" />
-
-
-### Page 2 — Logistics and Delivery (`Logistica e Entregas`)
-
-<img width="601" height="338" alt="image" src="https://github.com/user-attachments/assets/58935cef-1ac9-40c4-a433-8437f2a529a0" />
-
